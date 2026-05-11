@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Healthcare Reliability Engine | Cureon</title>
+    <meta name="description" content="AI-powered hospital reliability scoring and emergency suitability analysis for Bengaluru hospitals.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/reliability.css">
+</head>
+<body class="page-container">
+
+    <nav class="navbar">
+        <div class="navbar__container">
+            <a href="index.html" class="navbar__logo">
+                <span class="navbar__logo-icon"></span>
+                Cureon
+            </a>
+            <ul class="navbar__links">
+                <li><a href="map.html" class="navbar__link">Live Map</a></li>
+                <li><a href="doctors.html" class="navbar__link">Specialists</a></li>
+                <li><a href="intelligence.html" class="navbar__link">Intelligence</a></li>
+                <li><a href="reliability.html" class="navbar__link active">Reliability AI</a></li>
+            </ul>
+            <a href="emergency.html" class="btn btn--emergency">
+                <span class="btn__pulse-ring"></span>
+                Emergency SOS
+            </a>
+        </div>
+    </nav>
+
+    <section class="re-hero">
+        <div class="re-hero__bg">
+            <div class="re-hero__orb re-hero__orb--1"></div>
+            <div class="re-hero__orb re-hero__orb--2"></div>
+            <div class="re-hero__orb re-hero__orb--3"></div>
+            <div class="re-hero__grid-lines"></div>
+        </div>
+        <div class="re-hero__content">
+            <div class="re-hero__badge">
+                <span class="re-hero__badge-dot"></span>
+                AI-Powered Analysis Engine
+            </div>
+            <h1 class="re-hero__title">Hospital <span>Reliability</span> Intelligence</h1>
+            <p class="re-hero__subtitle">Real-time AI analysis of hospital metrics, emergency suitability scoring, and intelligent healthcare recommendations.</p>
+            <div class="re-stats-bar">
+                <div class="re-stat-item">
+                    <span class="re-stat-val" id="re-stat-count">—</span>
+                    <span class="re-stat-lbl">Hospitals Analyzed</span>
+                </div>
+                <div class="re-stat-divider"></div>
+                <div class="re-stat-item">
+                    <span class="re-stat-val" id="re-stat-avg">—</span>
+                    <span class="re-stat-lbl">Avg. Reliability</span>
+                </div>
+                <div class="re-stat-divider"></div>
+                <div class="re-stat-item">
+                    <span class="re-stat-val" id="re-stat-safe">—</span>
+                    <span class="re-stat-lbl">Emergency Ready</span>
+                </div>
+                <div class="re-stat-divider"></div>
+                <div class="re-stat-item">
+                    <span class="re-stat-val" id="re-stat-top">—</span>
+                    <span class="re-stat-lbl">Top Ranked</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="re-controls">
+        <div class="re-controls__inner">
+            <div class="re-control-group">
+                <label for="re-sort" class="re-control-label">Sort By</label>
+                <select id="re-sort" class="re-select">
+                    <option value="score">Reliability Score</option>
+                    <option value="distance">Nearest</option>
+                    <option value="wait">Wait Time</option>
+                    <option value="cleanliness">Cleanliness</option>
+                    <option value="name">Name (A-Z)</option>
+                </select>
+            </div>
+            <div class="re-control-group" style="align-self: flex-end;">
+                <a href="map.html" class="btn btn--primary" style="text-decoration: none; display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.5rem;">
+                    <span>📍</span> Find Nearby Hospitals
+                </a>
+            </div>
+            <div class="re-control-info">
+                <span class="re-legend re-legend--high"></span> 85+ Highly Reliable
+                <span class="re-legend re-legend--mid"></span> 70-84 Moderate
+                <span class="re-legend re-legend--low"></span> &lt;70 Risky
+            </div>
+        </div>
+    </section>
+
+    <section class="re-section">
+        <div id="re-grid" class="re-grid"></div>
+    </section>
+
+    <section class="re-methodology section">
+        <div class="section__header">
+            <h2 class="section__title">Scoring Methodology</h2>
+            <p class="section__description">Our reliability index uses a weighted composite of four clinical performance vectors.</p>
+        </div>
+        <div class="re-method-grid">
+            <div class="re-method-card glass-panel">
+                <div class="re-method-weight">30%</div>
+                <h4>Wait Time Efficiency</h4>
+                <p>Inverse relationship — lower wait times yield higher scores.</p>
+            </div>
+            <div class="re-method-card glass-panel">
+                <div class="re-method-weight">30%</div>
+                <h4>Cleanliness Standard</h4>
+                <p>Infection control, sanitation audits, and hygiene compliance.</p>
+            </div>
+            <div class="re-method-card glass-panel">
+                <div class="re-method-weight">20%</div>
+                <h4>Emergency Response</h4>
+                <p>Trauma readiness, ER throughput, and escalation speed.</p>
+            </div>
+            <div class="re-method-card glass-panel">
+                <div class="re-method-weight">20%</div>
+                <h4>Patient Reviews</h4>
+                <p>Verified patient outcome ratings and satisfaction indices.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="margin-top: auto;">
+        <div class="footer__top">
+            <div class="footer__brand">
+                <div class="footer__logo">
+                    <span class="navbar__logo-icon"></span>
+                    Cureon
+                </div>
+                <p class="footer__bio">India's first distributed healthcare navigation and emergency intelligence platform.</p>
+            </div>
+            <div class="footer__links">
+                <div class="link-col">
+                    <h4>Platform</h4>
+                    <a href="map.html">Live Map</a>
+                    <a href="doctors.html">Specialist Directory</a>
+                    <a href="emergency.html">Emergency Protocols</a>
+                    <a href="reliability.html">Reliability AI</a>
+                </div>
+                <div class="link-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Clinical Partners</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="link-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">HIPAA Compliance</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2026 Cureon Intelligence Systems. All rights reserved.</p>
+            <div class="footer__cta">
+                <button class="btn btn--primary btn--small">Join the Network</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/reliability-engine.js"></script>
+</body>
+</html>

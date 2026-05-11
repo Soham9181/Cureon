@@ -337,6 +337,7 @@
                 <li><a href="map.html" class="navbar__link active">Live Map</a></li>
                 <li><a href="doctors.html" class="navbar__link">Specialists</a></li>
                 <li><a href="intelligence.html" class="navbar__link">Intelligence</a></li>
+                <li><a href="reliability.html" class="navbar__link">Reliability AI</a></li>
             </ul>
             <a href="emergency.html" class="btn btn--emergency">
                 <span class="btn__pulse-ring"></span>
@@ -532,6 +533,30 @@
         }
 
         function searchNearbyHospitals(location) {
+            var urlParams = new URLSearchParams(window.location.search);
+            var target = urlParams.get('target');
+
+            if (target) {
+                var request = {
+                    query: target,
+                    location: location,
+                    radius: 20000
+                };
+                placesService.textSearch(request, function(results, status) {
+                    document.getElementById("loading-overlay").classList.add("hidden");
+                    if (status === google.maps.places.PlacesServiceStatus.OK && results.length > 0) {
+                        displayHospitals(results);
+                        setTimeout(function() { selectHospital(0); }, 500);
+                    } else {
+                        fallbackSearch(location);
+                    }
+                });
+            } else {
+                fallbackSearch(location);
+            }
+        }
+
+        function fallbackSearch(location) {
             var request = {
                 location: location,
                 radius: 5000,
