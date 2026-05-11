@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Map | Cureon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-container">
+
+    <!-- STICKY NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <a href="index.html" class="navbar__logo">
+                <span class="navbar__logo-icon"></span>
+                Cureon
+            </a>
+            <ul class="navbar__links">
+                <li><a href="map.html" class="navbar__link active">Live Map</a></li>
+                <li><a href="doctors.html" class="navbar__link">Specialists</a></li>
+                <li><a href="intelligence.html" class="navbar__link">Intelligence</a></li>
+            </ul>
+            <a href="emergency.html" class="btn btn--emergency">
+                <span class="btn__pulse-ring"></span>
+                Emergency SOS
+            </a>
+        </div>
+    </nav>
+
+    <!-- LIVE MAP PREVIEW -->
+    <section id="map" class="map-preview section" style="margin-top: 100px;">
+        <div class="section__header">
+            <h2 class="section__title">Live Geospatial Intelligence</h2>
+            <p class="section__description">Monitor real-time hospital capacities, ambulance routing, and wait times across the city.</p>
+        </div>
+        <div class="map-ui">
+            <div class="map-ui__background">
+                <!-- CSS grid pattern representing map -->
+                <div class="map-ui__grid-overlay"></div>
+                
+                <!-- Floating Map Elements -->
+                <div class="map-marker marker--optimal" style="top: 20%; left: 30%;">
+                    <div class="marker__pulse"></div>
+                    <div class="marker__label">Apollo City Center <span class="marker__time">4 min wait</span></div>
+                </div>
+                <div class="map-marker marker--warning" style="top: 50%; left: 60%;">
+                    <div class="marker__pulse"></div>
+                    <div class="marker__label">Fortis General <span class="marker__time">22 min wait</span></div>
+                </div>
+                <div class="map-marker marker--critical" style="top: 70%; left: 40%;">
+                    <div class="marker__pulse"></div>
+                    <div class="marker__label">Manipal North <span class="marker__time">Full Capacity</span></div>
+                </div>
+            </div>
+
+            <div class="map-ui__panel glass-panel">
+                <h3 class="panel__title">Route Preview</h3>
+                <div class="route-details">
+                    <div class="route-step">
+                        <div class="route-icon">📍</div>
+                        <div class="route-text">Your Location (Indiranagar)</div>
+                    </div>
+                    <div class="route-line"></div>
+                    <div class="route-step">
+                        <div class="route-icon">🏥</div>
+                        <div class="route-text">Apollo City Center (2.4 km)</div>
+                    </div>
+                </div>
+                <div class="route-stats">
+                    <div class="stat"><span class="highlight">7 mins</span> Drive</div>
+                    <div class="stat"><span class="highlight">4 mins</span> ER Wait</div>
+                </div>
+                <button class="btn btn--primary btn--full">Start Navigation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer__top">
+            <div class="footer__brand">
+                <div class="footer__logo">
+                    <span class="navbar__logo-icon"></span>
+                    Cureon
+                </div>
+                <p class="footer__bio">India’s first distributed healthcare navigation and emergency intelligence platform. Routing lives with clinical precision.</p>
+            </div>
+            <div class="footer__links">
+                <div class="link-col">
+                    <h4>Platform</h4>
+                    <a href="map.html">Live Map</a>
+                    <a href="doctors.html">Specialist Directory</a>
+                    <a href="emergency.html">Emergency Protocols</a>
+                    <a href="intelligence.html">Data API</a>
+                </div>
+                <div class="link-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Clinical Partners</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="link-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">HIPAA Compliance</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2026 Cureon Intelligence Systems. All rights reserved.</p>
+            <div class="footer__cta">
+                <button class="btn btn--primary btn--small">Join the Network</button>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
