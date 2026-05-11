@@ -8,6 +8,321 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .map-ui__gmap {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .map-ui__panel {
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        .map-ui__panel.has-route {
+            max-height: 90%;
+            overflow-y: auto;
+        }
+        .map-ui__panel.hidden-panel {
+            transform: translateX(110%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .panel__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0;
+        }
+        .panel__header .panel__title {
+            margin-bottom: 0;
+        }
+        .reopen-panel-btn {
+            position: absolute;
+            bottom: 2rem;
+            right: 1rem;
+            z-index: 10;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: rgba(255,255,255,0.95);
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .reopen-panel-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        .reopen-panel-btn.visible {
+            display: flex;
+        }
+
+        .route-hospital-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 2px;
+        }
+        .route-hospital-rating {
+            font-size: 0.8rem;
+            color: #f59e0b;
+            margin-bottom: 0;
+        }
+        .route-hospital-addr {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            line-height: 1.3;
+        }
+
+        .route-eta {
+            display: flex;
+            justify-content: space-between;
+            background: #f1f5f9;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin: 0.75rem 0;
+        }
+        .route-eta .stat {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        .route-eta .highlight {
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .cancel-nav-btn {
+            width: 100%;
+            padding: 0.65rem;
+            margin-top: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fff;
+            color: #ef4444;
+            font-weight: 700;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .cancel-nav-btn:hover {
+            background: #fef2f2;
+            border-color: #ef4444;
+        }
+
+        .loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            gap: 1rem;
+        }
+        .loading-overlay.hidden { display: none; }
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #2563eb;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .loading-text {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .hospital-list {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 10;
+            background: rgba(255,255,255,0.97);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            width: 300px;
+            max-height: 420px;
+            overflow-y: auto;
+            border: 1px solid rgba(226,232,240,0.8);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .hospital-list.collapsed {
+            transform: translateX(-110%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .hospital-list__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.97);
+            z-index: 1;
+        }
+        .hospital-list__title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0;
+        }
+        .panel-close-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: #f1f5f9;
+            border-radius: 50%;
+            font-size: 1rem;
+            color: #64748b;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+        .panel-close-btn:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+            transform: scale(1.1);
+        }
+        .reopen-list-btn {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 10;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: rgba(255,255,255,0.95);
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .reopen-list-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        .reopen-list-btn.visible {
+            display: flex;
+        }
+        .hospital-list__item {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #f8fafc;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+        .hospital-list__item:hover {
+            background: #f1f5f9;
+        }
+        .hospital-list__item.active {
+            background: #eff6ff;
+            border-left: 3px solid #2563eb;
+        }
+        .hospital-list__icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .hospital-list__info {
+            flex: 1;
+            min-width: 0;
+        }
+        .hospital-list__name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .hospital-list__meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2px;
+        }
+        .hospital-list__rating {
+            font-size: 0.75rem;
+            color: #f59e0b;
+            font-weight: 700;
+        }
+        .hospital-list__distance {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .hospital-list__status {
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .status--open {
+            background: rgba(16,185,129,0.1);
+            color: #10b981;
+        }
+        .status--closed {
+            background: rgba(239,68,68,0.1);
+            color: #ef4444;
+        }
+
+        .hospital-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .hospital-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .hospital-list {
+                width: calc(100% - 2rem);
+                max-height: 200px;
+                top: auto;
+                bottom: 1rem;
+                left: 1rem;
+            }
+            .map-ui__panel {
+                display: none;
+            }
+            .map-ui__panel.has-route {
+                display: block;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                border-radius: 16px 16px 0 0;
+            }
+        }
+    </style>
 </head>
 <body class="page-container">
 
@@ -31,49 +346,37 @@
     </nav>
 
     <!-- LIVE MAP PREVIEW -->
-    <section id="map" class="map-preview section" style="margin-top: 100px;">
+    <section id="map-section" class="map-preview section" style="margin-top: 100px;">
         <div class="section__header">
             <h2 class="section__title">Live Geospatial Intelligence</h2>
             <p class="section__description">Monitor real-time hospital capacities, ambulance routing, and wait times across the city.</p>
         </div>
         <div class="map-ui">
-            <div class="map-ui__background">
-                <!-- CSS grid pattern representing map -->
-                <div class="map-ui__grid-overlay"></div>
-                
-                <!-- Floating Map Elements -->
-                <div class="map-marker marker--optimal" style="top: 20%; left: 30%;">
-                    <div class="marker__pulse"></div>
-                    <div class="marker__label">Apollo City Center <span class="marker__time">4 min wait</span></div>
-                </div>
-                <div class="map-marker marker--warning" style="top: 50%; left: 60%;">
-                    <div class="marker__pulse"></div>
-                    <div class="marker__label">Fortis General <span class="marker__time">22 min wait</span></div>
-                </div>
-                <div class="map-marker marker--critical" style="top: 70%; left: 40%;">
-                    <div class="marker__pulse"></div>
-                    <div class="marker__label">Manipal North <span class="marker__time">Full Capacity</span></div>
-                </div>
+            <!-- Loading Overlay -->
+            <div id="loading-overlay" class="loading-overlay">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">Locating you & scanning nearby hospitals…</div>
             </div>
 
-            <div class="map-ui__panel glass-panel">
-                <h3 class="panel__title">Route Preview</h3>
-                <div class="route-details">
-                    <div class="route-step">
-                        <div class="route-icon">📍</div>
-                        <div class="route-text">Your Location (Indiranagar)</div>
-                    </div>
-                    <div class="route-line"></div>
-                    <div class="route-step">
-                        <div class="route-icon">🏥</div>
-                        <div class="route-text">Apollo City Center (2.4 km)</div>
-                    </div>
+            <!-- Google Map renders here -->
+            <div id="google-map" class="map-ui__gmap"></div>
+
+            <!-- Nearby Hospitals List -->
+            <div id="hospital-list" class="hospital-list" style="display:none;"></div>
+
+            <!-- Reopen buttons (shown when panels are closed) -->
+            <button id="reopen-list-btn" class="reopen-list-btn" onclick="reopenHospitalList()" title="Show hospitals">🏥</button>
+            <button id="reopen-panel-btn" class="reopen-panel-btn" onclick="reopenRoutePanel()" title="Show route panel">🗺️</button>
+
+            <!-- Route Panel -->
+            <div id="route-panel" class="map-ui__panel glass-panel">
+                <div class="panel__header">
+                    <h3 class="panel__title">Route Preview</h3>
+                    <button class="panel-close-btn" onclick="closeRoutePanel()" title="Close panel">✕</button>
                 </div>
-                <div class="route-stats">
-                    <div class="stat"><span class="highlight">7 mins</span> Drive</div>
-                    <div class="stat"><span class="highlight">4 mins</span> ER Wait</div>
+                <div id="route-content">
+                    <p style="font-size:0.875rem; color:#94a3b8; text-align:center; padding:1rem 0;">Click a hospital marker or list item to see route details.</p>
                 </div>
-                <button class="btn btn--primary btn--full">Start Navigation</button>
             </div>
         </div>
     </section>
@@ -86,7 +389,7 @@
                     <span class="navbar__logo-icon"></span>
                     Cureon
                 </div>
-                <p class="footer__bio">India’s first distributed healthcare navigation and emergency intelligence platform. Routing lives with clinical precision.</p>
+                <p class="footer__bio">India's first distributed healthcare navigation and emergency intelligence platform. Routing lives with clinical precision.</p>
             </div>
             <div class="footer__links">
                 <div class="link-col">
@@ -118,6 +421,432 @@
             </div>
         </div>
     </footer>
+
+    <!-- Google Maps JavaScript API with Places & Directions libraries -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAzlrIyX6t30WbNDrRiwRfgZfQcqr4l6Jg&libraries=places&callback=initMap" async defer></script>
+    <script>
+        var map, userPos, placesService, directionsService, directionsRenderer;
+        var hospitalMarkers = [];
+        var activeInfoWindow = null;
+        var selectedHospital = null;
+
+        function initMap() {
+            // Default center (Bangalore) while we get user location
+            var defaultCenter = { lat: 12.9716, lng: 77.5946 };
+
+            map = new google.maps.Map(document.getElementById("google-map"), {
+                zoom: 14,
+                center: defaultCenter,
+                styles: [
+                    { elementType: "geometry", stylers: [{ color: "#f5f5f5" }] },
+                    { elementType: "labels.icon", stylers: [{ visibility: "off" }] },
+                    { elementType: "labels.text.fill", stylers: [{ color: "#616161" }] },
+                    { elementType: "labels.text.stroke", stylers: [{ color: "#f5f5f5" }] },
+                    { featureType: "poi", elementType: "geometry", stylers: [{ color: "#eeeeee" }] },
+                    { featureType: "poi", elementType: "labels.text.fill", stylers: [{ color: "#757575" }] },
+                    { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#e5e5e5" }] },
+                    { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
+                    { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#dadada" }] },
+                    { featureType: "water", elementType: "geometry", stylers: [{ color: "#c9c9c9" }] }
+                ],
+                mapTypeControl: false,
+                streetViewControl: false,
+                fullscreenControl: false
+            });
+
+            placesService = new google.maps.places.PlacesService(map);
+            directionsService = new google.maps.DirectionsService();
+            directionsRenderer = new google.maps.DirectionsRenderer({
+                map: map,
+                suppressMarkers: true,
+                polylineOptions: {
+                    strokeColor: "#2563eb",
+                    strokeWeight: 5,
+                    strokeOpacity: 0.85
+                }
+            });
+
+            // Close InfoWindow when clicking on the map background
+            map.addListener("click", function() {
+                if (activeInfoWindow) {
+                    activeInfoWindow.close();
+                    activeInfoWindow = null;
+                }
+            });
+
+            // Try to get user location
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        userPos = {
+                            lat: position.coords.latitude,
+                            lng: position.coords.longitude
+                        };
+                        map.setCenter(userPos);
+                        map.setZoom(14);
+                        addUserMarker(userPos);
+                        searchNearbyHospitals(userPos);
+                    },
+                    function() {
+                        // Geolocation denied or timed out — use default
+                        userPos = defaultCenter;
+                        addUserMarker(userPos);
+                        searchNearbyHospitals(userPos);
+                    },
+                    { timeout: 5000 } // 5 seconds timeout
+                );
+            } else {
+                userPos = defaultCenter;
+                addUserMarker(userPos);
+                searchNearbyHospitals(userPos);
+            }
+        }
+
+        function addUserMarker(pos) {
+            new google.maps.Marker({
+                position: pos,
+                map: map,
+                title: "You are here",
+                icon: {
+                    path: google.maps.SymbolPath.CIRCLE,
+                    scale: 10,
+                    fillColor: "#2563eb",
+                    fillOpacity: 1,
+                    strokeColor: "#ffffff",
+                    strokeWeight: 3
+                },
+                zIndex: 999
+            });
+
+            // Pulsing ring around user
+            new google.maps.Circle({
+                strokeColor: "#2563eb",
+                strokeOpacity: 0.3,
+                strokeWeight: 1,
+                fillColor: "#2563eb",
+                fillOpacity: 0.08,
+                map: map,
+                center: pos,
+                radius: 200
+            });
+        }
+
+        function searchNearbyHospitals(location) {
+            var request = {
+                location: location,
+                radius: 5000,
+                type: "hospital"
+            };
+
+            placesService.nearbySearch(request, function(results, status) {
+                document.getElementById("loading-overlay").classList.add("hidden");
+
+                if (status === google.maps.places.PlacesServiceStatus.OK && results.length > 0) {
+                    // Sort by rating descending
+                    results.sort(function(a, b) {
+                        return (b.rating || 0) - (a.rating || 0);
+                    });
+                    displayHospitals(results);
+                } else {
+                    var listEl = document.getElementById("hospital-list");
+                    listEl.style.display = "block";
+                    listEl.innerHTML = '<div class="hospital-list__title">Nearby Hospitals</div>' +
+                        '<p style="padding:1rem;color:#94a3b8;font-size:0.85rem;text-align:center;">No hospitals found nearby.</p>';
+                }
+            });
+        }
+
+        function displayHospitals(hospitals) {
+            var listEl = document.getElementById("hospital-list");
+            listEl.style.display = "block";
+
+            var html = '<div class="hospital-list__header">' +
+                '<div class="hospital-list__title">🏥 Nearby Hospitals (' + hospitals.length + ')</div>' +
+                '<button class="panel-close-btn" onclick="closeHospitalList()" title="Close list">✕</button>' +
+            '</div>';
+
+            hospitals.forEach(function(place, index) {
+                var rating = place.rating ? place.rating.toFixed(1) : "N/A";
+                var stars = place.rating ? renderStars(place.rating) : "No ratings";
+                var isOpen = place.opening_hours ? place.opening_hours.open_now : null;
+                var statusClass = isOpen === true ? "status--open" : (isOpen === false ? "status--closed" : "");
+                var statusText = isOpen === true ? "Open" : (isOpen === false ? "Closed" : "");
+                var dist = getDistance(userPos, place.geometry.location);
+
+                html += '<div class="hospital-list__item" data-index="' + index + '" onclick="selectHospital(' + index + ')">' +
+                    '<div class="hospital-list__icon">🏥</div>' +
+                    '<div class="hospital-list__info">' +
+                        '<div class="hospital-list__name">' + place.name + '</div>' +
+                        '<div class="hospital-list__meta">' +
+                            '<span class="hospital-list__rating">★ ' + rating + '</span>' +
+                            '<span class="hospital-list__distance">' + dist + '</span>' +
+                            (statusText ? '<span class="hospital-list__status ' + statusClass + '">' + statusText + '</span>' : '') +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+
+                // Add map marker
+                addHospitalMarker(place, index);
+            });
+
+            listEl.innerHTML = html;
+
+            // Store globally
+            window.hospitalResults = hospitals;
+        }
+
+        function addHospitalMarker(place, index) {
+            var rating = place.rating || 0;
+            var color;
+            if (rating >= 4) color = "#10b981";
+            else if (rating >= 3) color = "#f59e0b";
+            else color = "#ef4444";
+
+            var marker = new google.maps.Marker({
+                position: place.geometry.location,
+                map: map,
+                title: place.name,
+                icon: {
+                    path: google.maps.SymbolPath.CIRCLE,
+                    scale: 10,
+                    fillColor: color,
+                    fillOpacity: 1,
+                    strokeColor: "#ffffff",
+                    strokeWeight: 3
+                }
+            });
+
+            var stars = renderStars(rating);
+            var ratingText = rating ? rating.toFixed(1) : "N/A";
+            var totalRatings = place.user_ratings_total || 0;
+
+            var content =
+                '<div style="font-family:Inter,sans-serif;padding:4px 0;min-width:180px;">' +
+                    '<strong style="font-size:14px;color:#1e293b;">' + place.name + '</strong><br>' +
+                    '<span style="font-size:13px;color:#f59e0b;">' + stars + '</span> ' +
+                    '<span style="font-size:12px;color:#64748b;">' + ratingText + ' (' + totalRatings + ' reviews)</span><br>' +
+                    (place.vicinity ? '<span style="font-size:11px;color:#94a3b8;">' + place.vicinity + '</span><br>' : '') +
+                    '<button onclick="selectHospital(' + index + ')" style="margin-top:6px;padding:5px 14px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">Get Directions</button>' +
+                '</div>';
+
+            var infoWindow = new google.maps.InfoWindow({ content: content });
+
+            marker.addListener("click", function() {
+                if (activeInfoWindow) activeInfoWindow.close();
+                infoWindow.open(map, marker);
+                activeInfoWindow = infoWindow;
+            });
+
+            // Sync state when user clicks the native X on InfoWindow
+            infoWindow.addListener("closeclick", function() {
+                activeInfoWindow = null;
+            });
+
+            hospitalMarkers.push({ marker: marker, infoWindow: infoWindow });
+        }
+
+        function selectHospital(index) {
+            var place = window.hospitalResults[index];
+            if (!place) return;
+
+            selectedHospital = place;
+
+            // Highlight active item in list
+            var items = document.querySelectorAll(".hospital-list__item");
+            items.forEach(function(item) { item.classList.remove("active"); });
+            var activeItem = document.querySelector('.hospital-list__item[data-index="' + index + '"]');
+            if (activeItem) {
+                activeItem.classList.add("active");
+                activeItem.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+
+            // Close any open info window
+            if (activeInfoWindow) activeInfoWindow.close();
+
+            // Open the marker's info window
+            var markerObj = hospitalMarkers[index];
+            if (markerObj) {
+                markerObj.infoWindow.open(map, markerObj.marker);
+                activeInfoWindow = markerObj.infoWindow;
+            }
+
+            // Update route panel
+            updateRoutePanel(place);
+        }
+
+        function updateRoutePanel(place) {
+            var panel = document.getElementById("route-panel");
+            var content = document.getElementById("route-content");
+            var rating = place.rating ? place.rating.toFixed(1) : "N/A";
+            var stars = place.rating ? renderStars(place.rating) : "";
+            var dist = getDistance(userPos, place.geometry.location);
+
+            content.innerHTML =
+                '<div class="route-details">' +
+                    '<div class="route-step">' +
+                        '<div class="route-icon">📍</div>' +
+                        '<div class="route-text">Your Location</div>' +
+                    '</div>' +
+                    '<div class="route-line"></div>' +
+                    '<div class="route-step">' +
+                        '<div class="route-icon">🏥</div>' +
+                        '<div>' +
+                            '<div class="route-hospital-name">' + place.name + '</div>' +
+                            '<div class="route-hospital-rating">' + stars + ' ' + rating + '</div>' +
+                            (place.vicinity ? '<div class="route-hospital-addr">' + place.vicinity + '</div>' : '') +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="route-eta" id="route-eta">' +
+                    '<div class="stat"><span class="highlight">' + dist + '</span> Away</div>' +
+                    '<div class="stat" id="route-time"><span class="highlight">—</span> Drive</div>' +
+                '</div>' +
+                '<button class="btn btn--primary btn--full" onclick="startNavigation()">Start Navigation</button>';
+
+            panel.classList.remove("has-route");
+        }
+
+        function startNavigation() {
+            if (!selectedHospital || !userPos) return;
+
+            var request = {
+                origin: userPos,
+                destination: selectedHospital.geometry.location,
+                travelMode: google.maps.TravelMode.DRIVING
+            };
+
+            directionsService.route(request, function(result, status) {
+                if (status === google.maps.DirectionsStatus.OK) {
+                    directionsRenderer.setDirections(result);
+
+                    var leg = result.routes[0].legs[0];
+                    var panel = document.getElementById("route-panel");
+                    var content = document.getElementById("route-content");
+                    var place = selectedHospital;
+                    var rating = place.rating ? place.rating.toFixed(1) : "N/A";
+                    var stars = place.rating ? renderStars(place.rating) : "";
+
+                    content.innerHTML =
+                        '<div class="route-details">' +
+                            '<div class="route-step">' +
+                                '<div class="route-icon">📍</div>' +
+                                '<div>' +
+                                    '<div style="font-weight:700;color:#1e293b;">Start</div>' +
+                                    '<div style="font-size:0.75rem;color:#94a3b8;">' + leg.start_address + '</div>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="route-line"></div>' +
+                            '<div class="route-step">' +
+                                '<div class="route-icon">🏥</div>' +
+                                '<div>' +
+                                    '<div class="route-hospital-name">' + place.name + '</div>' +
+                                    '<div class="route-hospital-rating">' + stars + ' ' + rating + '</div>' +
+                                    '<div class="route-hospital-addr">' + leg.end_address + '</div>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="route-eta">' +
+                            '<div class="stat"><span class="highlight">' + leg.distance.text + '</span> Total</div>' +
+                            '<div class="stat"><span class="highlight">' + leg.duration.text + '</span> Drive</div>' +
+                        '</div>' +
+                        '<button class="btn btn--primary btn--full" onclick="openGoogleMapsNav()">Open in Google Maps</button>' +
+                        '<button class="cancel-nav-btn" onclick="cancelNavigation()">Cancel Route</button>';
+
+                    panel.classList.add("has-route");
+                } else {
+                    alert("Could not calculate route: " + status);
+                }
+            });
+        }
+
+        function openGoogleMapsNav() {
+            if (!selectedHospital) return;
+            var dest = selectedHospital.geometry.location;
+            var url = "https://www.google.com/maps/dir/?api=1" +
+                "&origin=" + userPos.lat + "," + userPos.lng +
+                "&destination=" + dest.lat() + "," + dest.lng() +
+                "&travelmode=driving";
+            window.open(url, "_blank");
+        }
+
+        function cancelNavigation() {
+            directionsRenderer.setDirections({ routes: [] });
+            var panel = document.getElementById("route-panel");
+            panel.classList.remove("has-route");
+            document.getElementById("route-content").innerHTML =
+                '<p style="font-size:0.875rem;color:#94a3b8;text-align:center;padding:1rem 0;">Click a hospital marker or list item to see route details.</p>';
+            selectedHospital = null;
+
+            // Close any open info window
+            if (activeInfoWindow) {
+                activeInfoWindow.close();
+                activeInfoWindow = null;
+            }
+
+            // Remove active highlight
+            var items = document.querySelectorAll(".hospital-list__item");
+            items.forEach(function(item) { item.classList.remove("active"); });
+        }
+
+        // Panel close/reopen functions
+        function closeHospitalList() {
+            var list = document.getElementById("hospital-list");
+            list.classList.add("collapsed");
+            document.getElementById("reopen-list-btn").classList.add("visible");
+        }
+
+        function reopenHospitalList() {
+            var list = document.getElementById("hospital-list");
+            list.classList.remove("collapsed");
+            document.getElementById("reopen-list-btn").classList.remove("visible");
+        }
+
+        function closeRoutePanel() {
+            var panel = document.getElementById("route-panel");
+            panel.classList.add("hidden-panel");
+            document.getElementById("reopen-panel-btn").classList.add("visible");
+
+            // Also cancel active navigation if any
+            if (activeInfoWindow) {
+                activeInfoWindow.close();
+                activeInfoWindow = null;
+            }
+        }
+
+        function reopenRoutePanel() {
+            var panel = document.getElementById("route-panel");
+            panel.classList.remove("hidden-panel");
+            document.getElementById("reopen-panel-btn").classList.remove("visible");
+        }
+
+        // Helper: render star characters
+        function renderStars(rating) {
+            var full = Math.floor(rating);
+            var half = (rating - full) >= 0.5 ? 1 : 0;
+            var empty = 5 - full - half;
+            var s = "";
+            for (var i = 0; i < full; i++) s += "★";
+            if (half) s += "½";
+            for (var i = 0; i < empty; i++) s += "☆";
+            return s;
+        }
+
+        // Helper: calculate distance between two points
+        function getDistance(pos1, pos2) {
+            var lat2 = typeof pos2.lat === "function" ? pos2.lat() : pos2.lat;
+            var lng2 = typeof pos2.lng === "function" ? pos2.lng() : pos2.lng;
+            var R = 6371;
+            var dLat = (lat2 - pos1.lat) * Math.PI / 180;
+            var dLng = (lng2 - pos1.lng) * Math.PI / 180;
+            var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(pos1.lat * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLng / 2) * Math.sin(dLng / 2);
+            var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            var d = R * c;
+            if (d < 1) return (d * 1000).toFixed(0) + " m";
+            return d.toFixed(1) + " km";
+        }
+    </script>
 
 </body>
 </html>
