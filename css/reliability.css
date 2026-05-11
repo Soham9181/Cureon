@@ -8,7 +8,7 @@
     position: relative;
     padding: 160px 5% 80px;
     overflow: hidden;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    background: linear-gradient(135deg, #f0fdfb 0%, #e0f7fa 50%, #f0fdfb 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -26,19 +26,18 @@
     position: absolute;
     border-radius: 50%;
     filter: blur(80px);
-    opacity: 0.4;
+    opacity: 0.3;
     animation: orbFloat 8s ease-in-out infinite alternate;
 }
 
 .re-hero__orb--1 {
     width: 400px; height: 400px;
-    background: radial-gradient(circle, #2563eb, transparent 70%);
-    top: -100px; right: -50px;
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.15), transparent 70%);
 }
 
 .re-hero__orb--2 {
     width: 300px; height: 300px;
-    background: radial-gradient(circle, #4f46e5, transparent 70%);
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.15), transparent 70%);
     bottom: -80px; left: 10%;
     animation-delay: 3s;
 }
@@ -54,8 +53,8 @@
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        linear-gradient(rgba(13, 148, 136, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 148, 136, 0.06) 1px, transparent 1px);
     background-size: 60px 60px;
 }
 
@@ -77,10 +76,10 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 1.25rem;
-    background: rgba(37, 99, 235, 0.15);
-    border: 1px solid rgba(37, 99, 235, 0.3);
+    background: rgba(13, 148, 136, 0.1);
+    border: 1px solid rgba(13, 148, 136, 0.2);
     border-radius: 100px;
-    color: #93c5fd;
+    color: var(--clr-primary);
     font-size: 0.875rem;
     font-weight: 600;
     margin-bottom: 1.5rem;
@@ -96,21 +95,21 @@
 .re-hero__title {
     font-size: clamp(2.5rem, 5vw, 3.75rem);
     font-weight: 800;
-    color: #fff;
+    color: var(--clr-text-primary);
     letter-spacing: -0.03em;
     line-height: 1.15;
     margin-bottom: 1rem;
 }
 
 .re-hero__title span {
-    background: linear-gradient(135deg, #60a5fa, #818cf8, #34d399);
+    background: linear-gradient(135deg, #0d9488, #06b6d4, #10b981);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
 .re-hero__subtitle {
-    color: #94a3b8;
+    color: var(--clr-text-secondary);
     font-size: 1.125rem;
     max-width: 600px;
     margin: 0 auto 2.5rem;
@@ -124,9 +123,9 @@
     justify-content: center;
     gap: 2rem;
     padding: 1.5rem 2.5rem;
-    background: rgba(255,255,255,0.05);
+    background: rgba(13, 148, 136, 0.06);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(13, 148, 136, 0.1);
     border-radius: 16px;
     flex-wrap: wrap;
 }
@@ -141,12 +140,12 @@
 .re-stat-val {
     font-size: 1.5rem;
     font-weight: 800;
-    color: #fff;
+    color: var(--clr-text-primary);
 }
 
 .re-stat-lbl {
     font-size: 0.75rem;
-    color: #64748b;
+    color: var(--clr-text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     font-weight: 600;
@@ -155,7 +154,7 @@
 .re-stat-divider {
     width: 1px;
     height: 36px;
-    background: rgba(255,255,255,0.1);
+    background: rgba(13, 148, 136, 0.15);
 }
 
 /* ------- CONTROLS ------- */
@@ -207,7 +206,7 @@
 
 .re-select:focus {
     border-color: var(--clr-primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
 }
 
 .re-control-info {
@@ -264,7 +263,7 @@
 .re-card:hover {
     box-shadow: 0 20px 60px -15px rgba(15, 23, 42, 0.12);
     transform: translateY(-4px);
-    border-color: rgba(37, 99, 235, 0.15);
+    border-color: rgba(13, 148, 136, 0.2);
 }
 
 .re-card--visible:hover {
@@ -278,7 +277,7 @@
     font-size: 0.875rem;
     font-weight: 800;
     color: var(--clr-primary);
-    background: rgba(37, 99, 235, 0.08);
+    background: rgba(6, 182, 212, 0.08);
     padding: 0.25rem 0.75rem;
     border-radius: 100px;
 }
@@ -468,8 +467,8 @@
 
 /* ------- AI INSIGHT ------- */
 .re-card__ai {
-    background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
-    border: 1px solid rgba(79, 70, 229, 0.1);
+    background: linear-gradient(135deg, #f0fdfb 0%, rgba(13, 148, 136, 0.06) 100%);
+    border: 1px solid rgba(13, 148, 136, 0.1);
     border-radius: var(--radius-md);
     padding: 1.25rem;
     margin-bottom: 1.25rem;
@@ -477,7 +476,7 @@
 }
 
 .re-card__ai.ai-loaded {
-    border-color: rgba(79, 70, 229, 0.2);
+    border-color: rgba(13, 148, 136, 0.2);
 }
 
 .ai-header {
@@ -503,7 +502,7 @@
     font-weight: 600;
     color: var(--clr-text-secondary);
     padding: 0.2rem 0.5rem;
-    background: rgba(79, 70, 229, 0.08);
+    background: rgba(6, 182, 212, 0.08);
     border-radius: 4px;
 }
 
@@ -557,10 +556,10 @@
     font-size: 0.75rem;
     font-weight: 600;
     padding: 0.25rem 0.75rem;
-    background: rgba(37, 99, 235, 0.06);
+    background: rgba(13, 148, 136, 0.06);
     color: var(--clr-primary);
     border-radius: 100px;
-    border: 1px solid rgba(37, 99, 235, 0.1);
+    border: 1px solid rgba(13, 148, 136, 0.12);
 }
 
 /* ------- METHODOLOGY ------- */
@@ -637,8 +636,8 @@
     animation: cardPulse 0.8s ease-out;
 }
 @keyframes cardPulse {
-    0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); border-color: rgba(37, 99, 235, 0.8); }
-    100% { box-shadow: 0 0 0 15px rgba(37, 99, 235, 0); border-color: var(--glass-border); }
+    0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.4); border-color: rgba(13, 148, 136, 0.8); }
+    100% { box-shadow: 0 0 0 15px rgba(13, 148, 136, 0); border-color: var(--glass-border); }
 }
 
 .re-card__alerts {
