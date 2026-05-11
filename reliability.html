@@ -76,19 +76,16 @@
                 <label for="re-sort" class="re-control-label">Sort By</label>
                 <select id="re-sort" class="re-select">
                     <option value="score">Reliability Score</option>
+                    <option value="distance">Nearest</option>
                     <option value="wait">Wait Time</option>
                     <option value="cleanliness">Cleanliness</option>
                     <option value="name">Name (A-Z)</option>
                 </select>
             </div>
-            <div class="re-control-group">
-                <label for="re-filter" class="re-control-label">Filter</label>
-                <select id="re-filter" class="re-select">
-                    <option value="all">All Hospitals</option>
-                    <option value="high">Highly Reliable (85+)</option>
-                    <option value="mid">Moderate (70-84)</option>
-                    <option value="low">Risky (&lt;70)</option>
-                </select>
+            <div class="re-control-group" style="align-self: flex-end;">
+                <a href="map.html" class="btn btn--primary" style="text-decoration: none; display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.5rem;">
+                    <span>📍</span> Find Nearby Hospitals
+                </a>
             </div>
             <div class="re-control-info">
                 <span class="re-legend re-legend--high"></span> 85+ Highly Reliable
