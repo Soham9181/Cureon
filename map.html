@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Live Map | Cureon</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
         .map-ui__gmap {
@@ -16,28 +18,34 @@
             height: 100%;
             z-index: 1;
         }
+
         .map-ui__panel {
             z-index: 10;
             transition: all 0.3s ease;
         }
+
         .map-ui__panel.has-route {
             max-height: 90%;
             overflow-y: auto;
         }
+
         .map-ui__panel.hidden-panel {
             transform: translateX(110%);
             opacity: 0;
             pointer-events: none;
         }
+
         .panel__header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 0;
         }
+
         .panel__header .panel__title {
             margin-bottom: 0;
         }
+
         .reopen-panel-btn {
             position: absolute;
             bottom: 2rem;
@@ -46,9 +54,9 @@
             width: 44px;
             height: 44px;
             border: none;
-            background: rgba(255,255,255,0.95);
+            background: rgba(255, 255, 255, 0.95);
             border-radius: 10px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
             font-size: 1.3rem;
             cursor: pointer;
             display: none;
@@ -56,10 +64,12 @@
             justify-content: center;
             transition: all 0.2s ease;
         }
+
         .reopen-panel-btn:hover {
             transform: scale(1.08);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
         }
+
         .reopen-panel-btn.visible {
             display: flex;
         }
@@ -70,11 +80,13 @@
             color: #1e293b;
             margin-bottom: 2px;
         }
+
         .route-hospital-rating {
             font-size: 0.8rem;
             color: #f59e0b;
             margin-bottom: 0;
         }
+
         .route-hospital-addr {
             font-size: 0.75rem;
             color: #94a3b8;
@@ -89,10 +101,12 @@
             border-radius: 8px;
             margin: 0.75rem 0;
         }
+
         .route-eta .stat {
             font-size: 0.875rem;
             color: #64748b;
         }
+
         .route-eta .highlight {
             color: #2563eb;
             font-weight: 700;
@@ -112,6 +126,7 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
+
         .cancel-nav-btn:hover {
             background: #fef2f2;
             border-color: #ef4444;
@@ -120,7 +135,7 @@
         .loading-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(255,255,255,0.85);
+            background: rgba(255, 255, 255, 0.85);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -128,7 +143,11 @@
             z-index: 20;
             gap: 1rem;
         }
-        .loading-overlay.hidden { display: none; }
+
+        .loading-overlay.hidden {
+            display: none;
+        }
+
         .loading-spinner {
             width: 40px;
             height: 40px;
@@ -137,9 +156,13 @@
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
         }
+
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
+
         .loading-text {
             font-size: 0.9rem;
             color: #64748b;
@@ -151,20 +174,22 @@
             top: 1rem;
             left: 1rem;
             z-index: 10;
-            background: rgba(255,255,255,0.97);
+            background: rgba(255, 255, 255, 0.97);
             border-radius: 12px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
             width: 300px;
             max-height: 420px;
             overflow-y: auto;
-            border: 1px solid rgba(226,232,240,0.8);
+            border: 1px solid rgba(226, 232, 240, 0.8);
             transition: transform 0.3s ease, opacity 0.3s ease;
         }
+
         .hospital-list.collapsed {
             transform: translateX(-110%);
             opacity: 0;
             pointer-events: none;
         }
+
         .hospital-list__header {
             display: flex;
             justify-content: space-between;
@@ -173,15 +198,17 @@
             border-bottom: 1px solid #f1f5f9;
             position: sticky;
             top: 0;
-            background: rgba(255,255,255,0.97);
+            background: rgba(255, 255, 255, 0.97);
             z-index: 1;
         }
+
         .hospital-list__title {
             font-size: 0.9rem;
             font-weight: 800;
             color: #1e293b;
             margin: 0;
         }
+
         .panel-close-btn {
             width: 28px;
             height: 28px;
@@ -198,11 +225,13 @@
             flex-shrink: 0;
             line-height: 1;
         }
+
         .panel-close-btn:hover {
             background: #e2e8f0;
             color: #1e293b;
             transform: scale(1.1);
         }
+
         .reopen-list-btn {
             position: absolute;
             top: 1rem;
@@ -211,9 +240,9 @@
             width: 44px;
             height: 44px;
             border: none;
-            background: rgba(255,255,255,0.95);
+            background: rgba(255, 255, 255, 0.95);
             border-radius: 10px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
             font-size: 1.3rem;
             cursor: pointer;
             display: none;
@@ -221,13 +250,16 @@
             justify-content: center;
             transition: all 0.2s ease;
         }
+
         .reopen-list-btn:hover {
             transform: scale(1.08);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
         }
+
         .reopen-list-btn.visible {
             display: flex;
         }
+
         .hospital-list__item {
             padding: 0.75rem 1rem;
             border-bottom: 1px solid #f8fafc;
@@ -237,22 +269,27 @@
             gap: 0.75rem;
             align-items: flex-start;
         }
+
         .hospital-list__item:hover {
             background: #f1f5f9;
         }
+
         .hospital-list__item.active {
             background: #eff6ff;
             border-left: 3px solid #2563eb;
         }
+
         .hospital-list__icon {
             font-size: 1.5rem;
             flex-shrink: 0;
             margin-top: 2px;
         }
+
         .hospital-list__info {
             flex: 1;
             min-width: 0;
         }
+
         .hospital-list__name {
             font-size: 0.85rem;
             font-weight: 700;
@@ -261,22 +298,26 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+
         .hospital-list__meta {
             display: flex;
             align-items: center;
             gap: 0.5rem;
             margin-top: 2px;
         }
+
         .hospital-list__rating {
             font-size: 0.75rem;
             color: #f59e0b;
             font-weight: 700;
         }
+
         .hospital-list__distance {
             font-size: 0.7rem;
             color: #94a3b8;
             font-weight: 600;
         }
+
         .hospital-list__status {
             font-size: 0.65rem;
             padding: 2px 6px;
@@ -284,18 +325,21 @@
             font-weight: 700;
             text-transform: uppercase;
         }
+
         .status--open {
-            background: rgba(16,185,129,0.1);
+            background: rgba(16, 185, 129, 0.1);
             color: #10b981;
         }
+
         .status--closed {
-            background: rgba(239,68,68,0.1);
+            background: rgba(239, 68, 68, 0.1);
             color: #ef4444;
         }
 
         .hospital-list::-webkit-scrollbar {
             width: 4px;
         }
+
         .hospital-list::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 2px;
@@ -309,9 +353,11 @@
                 bottom: 1rem;
                 left: 1rem;
             }
+
             .map-ui__panel {
                 display: none;
             }
+
             .map-ui__panel.has-route {
                 display: block;
                 position: fixed;
@@ -324,6 +370,7 @@
         }
     </style>
 </head>
+
 <body class="page-container">
 
     <!-- STICKY NAVBAR -->
@@ -339,7 +386,7 @@
                 <li><a href="intelligence.html" class="navbar__link">Intelligence</a></li>
                 <li><a href="reliability.html" class="navbar__link">Reliability AI</a></li>
             </ul>
-            <a href="#" class="btn btn--primary">Sign In / Sign Up</a>
+            <a href="login.html" class="btn btn--primary">Sign In / Sign Up</a>
         </div>
     </nav>
 
@@ -347,7 +394,8 @@
     <section id="map-section" class="map-preview section" style="margin-top: 100px;">
         <div class="section__header">
             <h2 class="section__title">Live Geospatial Intelligence</h2>
-            <p class="section__description">Monitor real-time hospital capacities, ambulance routing, and wait times across the city.</p>
+            <p class="section__description">Monitor real-time hospital capacities, ambulance routing, and wait times
+                across the city.</p>
         </div>
         <div class="map-ui">
             <!-- Loading Overlay -->
@@ -363,8 +411,10 @@
             <div id="hospital-list" class="hospital-list" style="display:none;"></div>
 
             <!-- Reopen buttons (shown when panels are closed) -->
-            <button id="reopen-list-btn" class="reopen-list-btn" onclick="reopenHospitalList()" title="Show hospitals">🏥</button>
-            <button id="reopen-panel-btn" class="reopen-panel-btn" onclick="reopenRoutePanel()" title="Show route panel">🗺️</button>
+            <button id="reopen-list-btn" class="reopen-list-btn" onclick="reopenHospitalList()"
+                title="Show hospitals">🏥</button>
+            <button id="reopen-panel-btn" class="reopen-panel-btn" onclick="reopenRoutePanel()"
+                title="Show route panel">🗺️</button>
 
             <!-- Route Panel -->
             <div id="route-panel" class="map-ui__panel glass-panel">
@@ -373,7 +423,8 @@
                     <button class="panel-close-btn" onclick="closeRoutePanel()" title="Close panel">✕</button>
                 </div>
                 <div id="route-content">
-                    <p style="font-size:0.875rem; color:#94a3b8; text-align:center; padding:1rem 0;">Click a hospital marker or list item to see route details.</p>
+                    <p style="font-size:0.875rem; color:#94a3b8; text-align:center; padding:1rem 0;">Click a hospital
+                        marker or list item to see route details.</p>
                 </div>
             </div>
         </div>
@@ -387,7 +438,8 @@
                     <span class="navbar__logo-icon"></span>
                     Cureon
                 </div>
-                <p class="footer__bio">India's first distributed healthcare navigation and emergency intelligence platform. Routing lives with clinical precision.</p>
+                <p class="footer__bio">India's first distributed healthcare navigation and emergency intelligence
+                    platform. Routing lives with clinical precision.</p>
             </div>
             <div class="footer__links">
                 <div class="link-col">
@@ -421,7 +473,9 @@
     </footer>
 
     <!-- Google Maps JavaScript API with Places & Directions libraries -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAzlrIyX6t30WbNDrRiwRfgZfQcqr4l6Jg&libraries=places&callback=initMap" async defer></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAzlrIyX6t30WbNDrRiwRfgZfQcqr4l6Jg&libraries=places&callback=initMap"
+        async defer></script>
     <script src="js/map.js"></script>
 
 
@@ -446,4 +500,5 @@
         Emergency SOS
     </a>
 </body>
+
 </html>

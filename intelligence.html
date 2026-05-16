@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Health Intelligence | Cureon</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="page-container">
 
     <!-- STICKY NAVBAR -->
@@ -24,7 +27,7 @@
                 <li><a href="intelligence.html" class="navbar__link active">Intelligence</a></li>
                 <li><a href="reliability.html" class="navbar__link">Reliability AI</a></li>
             </ul>
-            <a href="#" class="btn btn--primary">Sign In / Sign Up</a>
+            <a href="login.html" class="btn btn--primary">Sign In / Sign Up</a>
         </div>
     </nav>
 
@@ -32,16 +35,28 @@
     <section id="intelligence" class="intelligence-dashboard section" style="margin-top: 100px;">
         <div class="section__header">
             <h2 class="section__title">City Health Intelligence</h2>
-            <p class="section__description">Macro-level predictive data on hospital loads, supply chains, and outbreak vectors.</p>
+            <p class="section__description">Macro-level predictive data on hospital loads, supply chains, and outbreak
+                vectors.</p>
         </div>
         <div class="dashboard-grid" style="grid-template-columns: repeat(2, 1fr);">
             <div class="dashboard-panel glass-panel">
                 <h3 class="panel__title">Live Hospital Load & Outbreak Hotspots</h3>
-                <div id="intelligence-map" style="width: 100%; height: 350px; border-radius: 12px; margin-top: 1rem; position: relative; overflow: hidden; background: #e2e8f0;">
-                    <div id="intel-loading-overlay" style="position: absolute; inset: 0; background: rgba(255,255,255,0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10;">
-                        <div style="width: 30px; height: 30px; border: 3px solid #e2e8f0; border-top-color: #2563eb; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-                        <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
-                        <span style="margin-top: 10px; font-size: 0.85rem; color: #64748b; font-weight: 600;">Analyzing regional data...</span>
+                <div id="intelligence-map"
+                    style="width: 100%; height: 350px; border-radius: 12px; margin-top: 1rem; position: relative; overflow: hidden; background: #e2e8f0;">
+                    <div id="intel-loading-overlay"
+                        style="position: absolute; inset: 0; background: rgba(255,255,255,0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10;">
+                        <div
+                            style="width: 30px; height: 30px; border: 3px solid #e2e8f0; border-top-color: #2563eb; border-radius: 50%; animation: spin 0.8s linear infinite;">
+                        </div>
+                        <style>
+                            @keyframes spin {
+                                to {
+                                    transform: rotate(360deg);
+                                }
+                            }
+                        </style>
+                        <span style="margin-top: 10px; font-size: 0.85rem; color: #64748b; font-weight: 600;">Analyzing
+                            regional data...</span>
                     </div>
                 </div>
             </div>
@@ -53,8 +68,11 @@
             </div>
         </div>
 
-        <div style="text-align: center; margin: 2rem auto 1rem; max-width: 800px; color: var(--clr-text-secondary); font-size: 0.85rem; padding: 0 1rem; border-top: 1px solid var(--glass-border); padding-top: 1.5rem;">
-            <em>Note: Since real private hospital supply data does not exist publicly, using live environmental (AQI) and public health APIs is the standard approach to demonstrate a working, data-driven application for a project.</em>
+        <div
+            style="text-align: center; margin: 2rem auto 1rem; max-width: 800px; color: var(--clr-text-secondary); font-size: 0.85rem; padding: 0 1rem; border-top: 1px solid var(--glass-border); padding-top: 1.5rem;">
+            <em>Note: Since real private hospital supply data does not exist publicly, using live environmental (AQI)
+                and public health APIs is the standard approach to demonstrate a working, data-driven application for a
+                project.</em>
         </div>
 
         <div class="dashboard-grid" style="grid-template-columns: repeat(3, 1fr);">
@@ -72,11 +90,14 @@
             </div>
             <div class="dashboard-panel glass-panel col-span-2">
                 <h3 class="panel__title">AI Predictive Insight</h3>
-                <div style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(37,99,235,0.05); border-left: 4px solid var(--clr-primary); border-radius: var(--radius-sm);">
+                <div
+                    style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(37,99,235,0.05); border-left: 4px solid var(--clr-primary); border-radius: var(--radius-sm);">
                     <div style="display: flex; gap: 1rem; align-items: flex-start;">
                         <span style="font-size: 2rem;">🧠</span>
                         <div id="ai-insight-content">
-                            <h4 style="font-size: 1.125rem; font-weight: 700; color: var(--clr-text-primary); margin-bottom: 0.5rem;">Anticipating Data...</h4>
+                            <h4
+                                style="font-size: 1.125rem; font-weight: 700; color: var(--clr-text-primary); margin-bottom: 0.5rem;">
+                                Anticipating Data...</h4>
                             <p style="color: var(--clr-text-secondary); font-size: 0.9375rem; line-height: 1.6;">
                                 Analyzing live environmental and epidemiological vectors.
                             </p>
@@ -95,7 +116,8 @@
                     <span class="navbar__logo-icon"></span>
                     Cureon
                 </div>
-                <p class="footer__bio">India’s first distributed healthcare navigation and emergency intelligence platform. Routing lives with clinical precision.</p>
+                <p class="footer__bio">India’s first distributed healthcare navigation and emergency intelligence
+                    platform. Routing lives with clinical precision.</p>
             </div>
             <div class="footer__links">
                 <div class="link-col">
@@ -132,7 +154,9 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- Google Maps JavaScript API with Places library -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAzlrIyX6t30WbNDrRiwRfgZfQcqr4l6Jg&libraries=places&callback=initIntelligenceMap" async defer></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAzlrIyX6t30WbNDrRiwRfgZfQcqr4l6Jg&libraries=places&callback=initIntelligenceMap"
+        async defer></script>
     <script src="js/intelligence.js"></script>
 
     <a href="emergency.html" class="btn btn--emergency floating-emergency-btn">
@@ -140,4 +164,5 @@
         Emergency SOS
     </a>
 </body>
+
 </html>
