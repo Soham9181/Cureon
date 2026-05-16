@@ -185,15 +185,16 @@ img, video {
 }
 
 .btn--emergency {
-    background-color: #fff;
-    color: var(--clr-emergency);
+    background-color: var(--clr-emergency);
+    color: #fff;
     border: 1px solid var(--clr-emergency);
     position: relative;
     overflow: hidden;
 }
 
 .btn--emergency:hover {
-    background-color: var(--clr-emergency);
+    background-color: #dc2626; /* Darker red on hover */
+    border-color: #dc2626;
     color: #fff;
     box-shadow: var(--shadow-glow-emergency);
 }
@@ -203,7 +204,7 @@ img, video {
     left: 1rem;
     width: 8px;
     height: 8px;
-    background-color: var(--clr-emergency);
+    background-color: #fff;
     border-radius: 50%;
 }
 .btn--emergency:hover .btn__pulse-ring {
@@ -217,11 +218,11 @@ img, video {
     right: -4px;
     bottom: -4px;
     border-radius: 50%;
-    border: 2px solid var(--clr-emergency);
+    border: 2px solid rgba(255,255,255,0.6);
     animation: pulse 2s linear infinite;
 }
 .btn--emergency:hover .btn__pulse-ring::after {
-    border-color: rgba(255,255,255,0.6);
+    border-color: rgba(255,255,255,0.8);
 }
 
 .btn--giant-red {
@@ -1354,4 +1355,14 @@ img, video {
     .testimonial-card {
         width: 300px;
     }
+}
+
+.floating-emergency-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+    /* Ensure it has a pill shape and proper sizing if it didn't inherit perfectly */
+    border-radius: 100px;
 }
