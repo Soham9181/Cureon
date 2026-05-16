@@ -447,7 +447,9 @@ img, video {
 .hero__title span {
     background: linear-gradient(135deg, #2dd4bf, #22d3ee);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
 }
 
 .hero__subtitle {
