@@ -139,3 +139,190 @@ function displayIntelligenceMarkers(hospitals) {
         });
     });
 }
+
+// Initialize the interactive chart
+document.addEventListener('DOMContentLoaded', function() {
+    var ctx = document.getElementById('alertsChart');
+    if (!ctx) return;
+    
+    // Anticipated vs Actual ER Load for the week
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Actual ER Load (%)',
+                data: [65, 70, 68, 85, 92, 75, 60],
+                borderColor: '#ef4444',
+                backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                borderWidth: 3,
+                pointBackgroundColor: '#ef4444',
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                fill: true,
+                tension: 0.4
+            }, {
+                label: 'Anticipated Baseline (%)',
+                data: [50, 55, 50, 60, 65, 55, 45],
+                borderColor: '#10b981',
+                borderWidth: 2,
+                borderDash: [5, 5],
+                pointBackgroundColor: '#10b981',
+                pointRadius: 0,
+                pointHoverRadius: 4,
+                fill: false,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
+            plugins: {
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                    titleFont: { family: 'Inter', size: 13, weight: 'bold' },
+                    bodyFont: { family: 'Inter', size: 12 },
+                    padding: 12,
+                    cornerRadius: 8,
+                    displayColors: true
+                },
+                legend: {
+                    display: true,
+                    position: 'top',
+                    labels: {
+                        font: { family: 'Inter', size: 12 },
+                        usePointStyle: true,
+                        boxWidth: 8,
+                        color: '#475569'
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    grid: {
+                        color: 'rgba(148, 163, 184, 0.15)',
+                        drawBorder: false
+                    },
+                    ticks: {
+                        font: { family: 'Inter', size: 11 },
+                        color: '#64748b',
+                        callback: function(value) {
+                            return value + '%';
+                        }
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false,
+                        drawBorder: false
+                    },
+                    ticks: {
+                        font: { family: 'Inter', size: 11 },
+                        color: '#64748b'
+                    }
+                }
+            }
+        }
+    });
+});
+
+// Fetch live data for AI Insights and Supply Chain
+document.addEventListener('DOMContentLoaded', function() {
+    fetchLiveIntelligenceData();
+});
+
+async function fetchLiveIntelligenceData() {
+    // We will use Bangalore's approximate coordinates for AQI
+    const lat = 12.9716;
+    const lng = 77.5946;
+    
+    try {
+        // 1. Fetch Air Quality Data (Open-Meteo)
+        const aqiResponse = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lng}&current=us_aqi`);
+        const aqiData = await aqiResponse.json();
+        const currentAqi = aqiData.current.us_aqi;
+        
+        let aqiStatus = "Good";
+        let aqiSurge = 5;
+        if (currentAqi > 150) { aqiStatus = "Unhealthy"; aqiSurge = 35; }
+        else if (currentAqi > 100) { aqiStatus = "Unhealthy for Sensitive Groups"; aqiSurge = 20; }
+        else if (currentAqi > 50) { aqiStatus = "Moderate"; aqiSurge = 10; }
+
+        // Update AI Insight Panel
+        const insightContent = document.getElementById('ai-insight-content');
+        if (insightContent) {
+            insightContent.innerHTML = `
+                <h4 style="font-size: 1.125rem; font-weight: 700; color: var(--clr-text-primary); margin-bottom: 0.5rem;">Anticipated Load Surge (${aqiSurge}% Increase)</h4>
+                <p style="color: var(--clr-text-secondary); font-size: 0.9375rem; line-height: 1.6;">
+                    Live environmental APIs report a current AQI of <strong>${currentAqi} (${aqiStatus})</strong>. 
+                    Predictive models indicate a <strong>${aqiSurge}% increase</strong> in emergency room admissions across regional facilities over the next 48 hours due to respiratory patterns and localized air quality drops.
+                    <br><br>
+                    <em>Action:</em> Pre-routing low-acuity cases to facilities with lower anticipated loads.
+                </p>
+            `;
+        }
+
+        // 2. Fetch Public Health Data (disease.sh for India)
+        const covidResponse = await fetch('https://disease.sh/v3/covid-19/countries/India?strict=true');
+        const covidData = await covidResponse.json();
+        
+        const activeCases = covidData.active || 0;
+        const todayCases = covidData.todayCases || 0;
+        
+        // Calculate supply urgency based on active cases (formula for demo purposes using real data)
+        let vaccineStatus = "Optimal";
+        let vaccineColor = "var(--clr-success)";
+        let testKitStatus = "Optimal";
+        let testKitColor = "var(--clr-success)";
+        
+        if (todayCases > 5000) {
+            vaccineStatus = "Depleting Quickly";
+            vaccineColor = "var(--clr-warning)";
+            testKitStatus = "Critical Shortage";
+            testKitColor = "var(--clr-emergency)";
+        } else if (todayCases > 1000) {
+            testKitStatus = "Reorder Suggested";
+            testKitColor = "var(--clr-warning)";
+        }
+
+        const supplyChainList = document.getElementById('supply-chain-list');
+        if (supplyChainList) {
+            supplyChainList.innerHTML = `
+                <li class="alert-item">
+                    <span class="alert-icon">📊</span>
+                    <div class="alert-content">
+                        <strong>Live Active Cases</strong>
+                        <span style="color: var(--clr-primary);">${activeCases.toLocaleString()} (Nationwide)</span>
+                    </div>
+                </li>
+                <li class="alert-item">
+                    <span class="alert-icon">💉</span>
+                    <div class="alert-content">
+                        <strong>Vaccine Inventory</strong>
+                        <span style="color: ${vaccineColor};">${vaccineStatus}</span>
+                    </div>
+                </li>
+                <li class="alert-item">
+                    <span class="alert-icon">🧪</span>
+                    <div class="alert-content">
+                        <strong>Test Kits</strong>
+                        <span style="color: ${testKitColor};">${testKitStatus}</span>
+                    </div>
+                </li>
+            `;
+        }
+
+    } catch (error) {
+        console.error("Error fetching live intelligence data:", error);
+        const insightContent = document.getElementById('ai-insight-content');
+        if (insightContent) {
+            insightContent.innerHTML = `<p style="color: var(--clr-emergency);">Error connecting to live health APIs. Please try again later.</p>`;
+        }
+    }
+}
