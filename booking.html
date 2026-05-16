@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Slot | Cureon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .booking-container {
+            max-width: 900px;
+            margin: 120px auto 60px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+        }
+        @media (max-width: 768px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--clr-text-secondary);
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.5);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--clr-text-primary);
+            transition: var(--transition-smooth);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--clr-primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            background: #fff;
+        }
+        .summary-card {
+            background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-accent) 100%);
+            color: #fff;
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-glow-primary);
+            position: sticky;
+            top: 120px;
+        }
+        .summary-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+        .summary-spec {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        .summary-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 1.125rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 0.75rem;
+        }
+        .success-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="page-container">
+
+    <!-- STICKY NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <a href="index.html" class="navbar__logo">
+                <span class="navbar__logo-icon"></span>
+                Cureon
+            </a>
+            <ul class="navbar__links">
+                <li><a href="map.html" class="navbar__link">Live Map</a></li>
+                <li><a href="doctors.html" class="navbar__link active">Specialists</a></li>
+                <li><a href="intelligence.html" class="navbar__link">Intelligence</a></li>
+                <li><a href="reliability.html" class="navbar__link">Reliability AI</a></li>
+            </ul>
+            <a href="emergency.html" class="btn btn--emergency">
+                <span class="btn__pulse-ring"></span>
+                Emergency SOS
+            </a>
+        </div>
+    </nav>
+
+    <!-- BOOKING SECTION -->
+    <div class="booking-container glass-panel">
+        
+        <div id="booking-form-area" class="booking-grid">
+            <div>
+                <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--clr-text-primary); letter-spacing: -0.02em;">Confirm Your Slot</h2>
+                <p style="color: var(--clr-text-secondary); margin-bottom: 2rem;">Please provide patient details to finalize the appointment.</p>
+                
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label class="form-label">Patient Full Name</label>
+                        <input type="text" class="form-input" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Contact Number (SMS Updates)</label>
+                        <input type="tel" class="form-input" placeholder="e.g. 9876543210" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Select Date</label>
+                        <input type="date" class="form-input" id="book-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Select Time Slot</label>
+                        <select class="form-input" required>
+                            <option value="">-- Choose Time --</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="10:30 AM">10:30 AM</option>
+                            <option value="01:00 PM">01:00 PM</option>
+                            <option value="03:30 PM">03:30 PM</option>
+                            <option value="05:00 PM">05:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Reason for Visit (Optional)</label>
+                        <textarea class="form-input" placeholder="Briefly describe your symptoms" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full" style="margin-top: 1rem; font-size: 1.125rem;">Confirm & Pay at Clinic</button>
+                </form>
+            </div>
+            
+            <div>
+                <div class="summary-card">
+                    <div style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; opacity: 0.8;">Consultation Summary</div>
+                    <h3 class="summary-title" id="disp-doc">Loading...</h3>
+                    <p class="summary-spec" id="disp-spec">Please wait</p>
+                    
+                    <div class="summary-detail">
+                        <span>Consultation Fee</span>
+                        <strong id="disp-fee">₹0</strong>
+                    </div>
+                    <div class="summary-detail">
+                        <span>Platform Fee</span>
+                        <strong>₹49</strong>
+                    </div>
+                    <div class="summary-detail" style="border: none; margin-top: 1.5rem; font-size: 1.5rem; font-weight: 800;">
+                        <span>Total Due</span>
+                        <strong id="disp-total">₹0</strong>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; font-size: 0.875rem; opacity: 0.8; text-align: center;">
+                        <p>🔒 Secure Booking via Cureon Network</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="booking-success" class="success-state">
+            <div class="success-icon">✅</div>
+            <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--clr-success);">Booking Confirmed!</h2>
+            <p style="font-size: 1.125rem; color: var(--clr-text-secondary); max-width: 600px; margin: 0 auto 2rem; line-height: 1.6;">
+                Your appointment with <strong id="success-doc" style="color: var(--clr-text-primary);">the doctor</strong> has been successfully scheduled. We have sent an SMS with the clinic location and pre-arrival instructions.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="doctors.html" class="btn btn--outline">← Back to Specialists</a>
+                <a href="map.html" class="btn btn--primary">View on Live Map 📍</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: auto;">
+        <div class="footer__top">
+            <div class="footer__brand">
+                <div class="footer__logo">
+                    <span class="navbar__logo-icon"></span>
+                    Cureon
+                </div>
+                <p class="footer__bio">India’s first distributed healthcare navigation and emergency intelligence platform. Routing lives with clinical precision.</p>
+            </div>
+            <div class="footer__links">
+                <div class="link-col">
+                    <h4>Platform</h4>
+                    <a href="map.html">Live Map</a>
+                    <a href="doctors.html">Specialist Directory</a>
+                    <a href="emergency.html">Emergency Protocols</a>
+                    <a href="intelligence.html">Data API</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2026 Cureon Intelligence Systems. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/booking.js"></script>
+</body>
+</html>

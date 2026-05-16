@@ -197,9 +197,12 @@ const ReliabilityEngine = (() => {
           ${h.specialties.map(s => `<span class="re-spec">${s}</span>`).join('')}
         </div>
 
-        <div class="re-card__actions" style="margin-top: 1.25rem; border-top: 1px solid rgba(226,232,240,0.5); padding-top: 1rem;">
-          <a href="map.html?target=${encodeURIComponent(h.name)}" class="btn btn--primary btn--full" style="display:flex; justify-content:center; align-items:center; gap: 0.5rem; text-decoration: none;">
-            <span>🗺️</span> Navigate to Hospital
+        <div class="re-card__actions" style="margin-top: 1.25rem; border-top: 1px solid rgba(226,232,240,0.5); padding-top: 1rem; display: flex; gap: 0.75rem;">
+          <a href="map.html?target=${encodeURIComponent(h.name)}" class="btn btn--outline" style="flex: 1; display:flex; justify-content:center; align-items:center; gap: 0.5rem; text-decoration: none; padding: 0.875rem 0.5rem;">
+            <span>🗺️</span> Map
+          </a>
+          <a href="booking.html?doc=${encodeURIComponent(h.name)}&spec=${encodeURIComponent(h.type)}&fee=1500" class="btn btn--primary" style="flex: 2; display:flex; justify-content:center; align-items:center; gap: 0.5rem; text-decoration: none;">
+            <span>📅</span> Book Consult / Bed
           </a>
         </div>
       </article>`;

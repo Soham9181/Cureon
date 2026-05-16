@@ -98,10 +98,12 @@ img, video {
    UTILITIES & GLOBAL COMPONENTS
 ========================================= */
 .glass-panel {
-    background: var(--glass-bg-light);
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.05);
 }
 
 .section {
@@ -753,7 +755,12 @@ img, video {
     display: flex;
     flex-direction: column;
     transition: var(--transition-smooth);
-    background: var(--clr-bg-card);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
 }
 .doctor-card:hover {
     transform: translateY(-5px);
@@ -772,7 +779,11 @@ img, video {
     height: 72px;
     border-radius: 50%;
     border: 3px solid #fff;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
 }
 
 .doctor-card__badge {
@@ -933,7 +944,12 @@ img, video {
 
 .dashboard-panel {
     padding: var(--space-lg);
-    background: var(--clr-bg-card);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
 }
 
 .chart-container {
@@ -967,10 +983,27 @@ img, video {
     width: 100%;
     border-radius: 4px 4px 0 0;
     transition: height 1s ease-out;
+    animation: barGrow 1.5s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+    transform-origin: bottom;
 }
-.bg-primary { background: var(--clr-primary); }
-.bg-warning { background: var(--clr-warning); }
-.bg-critical { background: var(--clr-emergency); }
+
+@keyframes barGrow {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
+}
+
+.bg-primary { 
+    background: var(--clr-primary); 
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+}
+.bg-warning { 
+    background: var(--clr-warning); 
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+}
+.bg-critical { 
+    background: var(--clr-emergency); 
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
 
 .bar-label {
     font-size: 0.75rem;
@@ -990,7 +1023,9 @@ img, video {
     gap: 1rem;
     padding: 1rem;
     border-radius: var(--radius-sm);
-    background: var(--clr-bg-card);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--glass-border);
     border-left: 4px solid transparent;
 }
