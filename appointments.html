@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments | Cureon</title>
+    <meta name="description" content="View and manage your healthcare appointments with smart reminders powered by Cureon.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/appointments.css">
+</head>
+<body class="page-container">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <a href="index.html" class="navbar__logo">
+                <span class="navbar__logo-icon"></span>
+                Cureon
+            </a>
+            <ul class="navbar__links">
+                <li><a href="map.html" class="navbar__link">Live Map</a></li>
+                <li><a href="doctors.html" class="navbar__link">Specialists</a></li>
+                <li><a href="intelligence.html" class="navbar__link">Intelligence</a></li>
+                <li><a href="reliability.html" class="navbar__link">Reliability AI</a></li>
+                <li><a href="appointments.html" class="navbar__link active">Appointments</a></li>
+            </ul>
+            <a href="login.html" class="btn btn--primary">Sign In / Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="appt-hero">
+        <div class="appt-hero__bg">
+            <div class="appt-hero__orb appt-hero__orb--1"></div>
+            <div class="appt-hero__orb appt-hero__orb--2"></div>
+            <div class="appt-hero__orb appt-hero__orb--3"></div>
+            <div class="appt-hero__grid-lines"></div>
+        </div>
+        <div class="appt-hero__content">
+            <div class="appt-hero__badge"><span class="appt-hero__badge-dot"></span> Appointment Manager</div>
+            <h1 class="appt-hero__title">Your Healthcare <span>Schedule</span></h1>
+            <p class="appt-hero__subtitle">Book appointments from Specialists, receive smart reminders, and never miss a consultation.</p>
+            <div class="appt-stats-bar">
+                <div class="appt-stat-item"><span class="appt-stat-val" id="stat-total">0</span><span class="appt-stat-lbl">Total</span></div>
+                <div class="appt-stat-divider"></div>
+                <div class="appt-stat-item"><span class="appt-stat-val" id="stat-upcoming">0</span><span class="appt-stat-lbl">Upcoming</span></div>
+                <div class="appt-stat-divider"></div>
+                <div class="appt-stat-item"><span class="appt-stat-val" id="stat-today">0</span><span class="appt-stat-lbl">Today</span></div>
+                <div class="appt-stat-divider"></div>
+                <div class="appt-stat-item"><span class="appt-stat-val appt-stat-val--next" id="stat-next">—</span><span class="appt-stat-lbl">Next In</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTROLS -->
+    <section class="appt-controls">
+        <div class="appt-controls__inner">
+            <a href="doctors.html" class="btn btn--primary appt-book-btn" style="text-decoration:none;">
+                <span>＋</span> Book via Specialists
+            </a>
+            <div class="appt-filters" id="apptFilters">
+                <button class="appt-filter active" data-filter="upcoming">Upcoming</button>
+                <button class="appt-filter" data-filter="today">Today</button>
+                <button class="appt-filter" data-filter="week">This Week</button>
+                <button class="appt-filter" data-filter="all">All</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPOINTMENTS LIST -->
+    <section class="appt-section">
+        <div id="apptGrid" class="appt-grid"></div>
+        <div id="apptEmpty" class="appt-empty" style="display:none;">
+            <div class="appt-empty__icon">📅</div>
+            <h3>No Appointments Yet</h3>
+            <p>Book your first appointment from the <a href="doctors.html" style="color:var(--clr-primary);font-weight:700;">Specialists</a> page to see it here with live countdown reminders.</p>
+            <a href="doctors.html" class="btn btn--primary" style="text-decoration:none;margin-top:1rem;display:inline-flex;">Browse Specialists</a>
+        </div>
+    </section>
+
+    <!-- PAST APPOINTMENTS -->
+    <section class="appt-past-section" id="pastSection" style="display:none;">
+        <div class="appt-past-header" id="pastToggle">
+            <h2>Past Appointments</h2>
+            <span class="appt-past-chevron" id="pastChevron">▼</span>
+        </div>
+        <div id="pastGrid" class="appt-grid appt-grid--past"></div>
+    </section>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: auto;">
+        <div class="footer__top">
+            <div class="footer__brand">
+                <div class="footer__logo"><span class="navbar__logo-icon"></span> Cureon</div>
+                <p class="footer__bio">India's first distributed healthcare navigation and emergency intelligence platform.</p>
+            </div>
+            <div class="footer__links">
+                <div class="link-col">
+                    <h4>Platform</h4>
+                    <a href="map.html">Live Map</a>
+                    <a href="doctors.html">Specialist Directory</a>
+                    <a href="appointments.html">My Appointments</a>
+                    <a href="emergency.html">Emergency Protocols</a>
+                </div>
+                <div class="link-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Clinical Partners</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="link-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">HIPAA Compliance</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2026 Cureon Intelligence Systems. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a href="emergency.html" class="btn btn--emergency floating-emergency-btn">
+        <span class="btn__pulse-ring"></span>
+        Emergency SOS
+    </a>
+
+    <script src="js/appointments.js"></script>
+</body>
+</html>
